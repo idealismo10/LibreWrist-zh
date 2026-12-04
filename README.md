@@ -1,5 +1,7 @@
 # LibreWrist
 
+> 中文版：[README.zh-CN.md](README.zh-CN.md)
+
 > LibreWrist was formerly called OpenSHM (some identifiers, such as the `io.openshm` package, keep that name).
 
 Personal interoperability between a Galaxy Watch and a **non-Samsung** Android phone. With it, the

@@ -35,6 +35,14 @@ git push gitee  main
 
 首次推送时远端可能还没有 `main`，用 `git push github HEAD:main` 即可。
 
+如果 `git rebase` 在 `README.md` 上冲突（上游改了开头几行）：保留上游的正文，只把
+
+```markdown
+> 中文版：[README.zh-CN.md](README.zh-CN.md)
+```
+
+这一行重新放回 `# LibreWrist` 标题下方，然后 `git rebase --continue`。
+
 ## 推送远端
 
 | 远端名 | 地址 |

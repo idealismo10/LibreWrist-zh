@@ -3,7 +3,14 @@
 本仓库是 [LibreStatic/LibreWrist](https://github.com/LibreStatic/LibreWrist) 的**只读镜像**，保留完整 git 历史，并额外包含：
 
 - [README.zh-CN.md](README.zh-CN.md)：上游 README 的中文翻译；
+- 上游 README 链接到的全部文档的中文翻译，一律以同名 `*.zh-CN.md` 放在原文旁边：
+  - `docs/`：architecture、patches、installation、health-sdk、health-tracking-protocol、
+    spo2-adapter、ecg-calibration、bp-calibration、spo2-calibration、ihrn-adapter、
+    samsung-health-survey、shealth-watch-survey
+  - `apks/README.zh-CN.md`、`patcher-app/THIRD_PARTY.zh-CN.md`、`shm-bridge/README.zh-CN.md`
 - 本文件和 `sync-upstream.sh`。
+
+英文原文件**一个都没改**（`README.md` 顶部只加了一行指向中文版的链接），所以与上游同步时不会在文档上产生冲突。
 
 代码与上游完全一致，未做任何修改。上游以 MIT 许可发布，见 [LICENSE](LICENSE)；版权归原作者所有。
 

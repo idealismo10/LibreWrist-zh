@@ -1,6 +1,6 @@
 # LibreWrist
 
-> **中文翻译版** · 本文是 [LibreStatic/LibreWrist](https://github.com/LibreStatic/LibreWrist) 的 README 中文翻译，对应上游 commit 见仓库每次同步提交。本仓库代码与上游完全一致（MIT），只额外添加了本译文和 [MIRROR.md](MIRROR.md)。译文若有偏差，以 [英文原文](README.md) 为准。
+> **中文翻译版** · 本文是 [LibreStatic/LibreWrist](https://github.com/LibreStatic/LibreWrist) 的 README 中文翻译，对应上游 commit 见仓库每次同步提交。本仓库代码与上游完全一致（MIT），只额外添加了中文译文（本文件，以及 `docs/` 等目录下的 `*.zh-CN.md`）和 [MIRROR.md](MIRROR.md)。译文若有偏差，以 [英文原文](README.md) 为准。
 
 > LibreWrist 原名 OpenSHM（部分标识符至今仍沿用这个名字，例如 `io.openshm` 这个包名）。
 
@@ -15,10 +15,10 @@
 最终生成的 APK 用用户自己的密钥签名，仅供个人使用，不对外分发。
 
 > [!CAUTION]
-> **LibreWrist 只是一个概念验证，它的健康读数未经验证。** 手表不允许修改过的三星应用使用三星自己的传感器通道，因此 LibreWrist 用自己的代码来喂数据，结果可能与未经修改的三星方案不同。它没有经过任何临床验证。目前只有 ECG 与未修改的应用做过对比：在一台与 Galaxy S24 Ultra 配对的 Galaxy Watch5 Pro 上，两者给出的分类和心率一致（[详情](docs/ecg-calibration.md) 第 5b 节）；血压和血氧尚未做对比。请勿用它做医疗决策。本软件按「现状」提供，不附带任何担保（见[许可证](LICENSE)）。
+> **LibreWrist 只是一个概念验证，它的健康读数未经验证。** 手表不允许修改过的三星应用使用三星自己的传感器通道，因此 LibreWrist 用自己的代码来喂数据，结果可能与未经修改的三星方案不同。它没有经过任何临床验证。目前只有 ECG 与未修改的应用做过对比：在一台与 Galaxy S24 Ultra 配对的 Galaxy Watch5 Pro 上，两者给出的分类和心率一致（[详情](docs/ecg-calibration.zh-CN.md) 第 5b 节）；血压和血氧尚未做对比。请勿用它做医疗决策。本软件按「现状」提供，不附带任何担保（见[许可证](LICENSE)）。
 
 > [!WARNING]
-> **本项目通过逆向工程实现，所以某些细节可能是推断错的。** 补丁、[健康追踪协议](docs/health-tracking-protocol.md)，以及各传感器适配器的格式与校准（[ECG](docs/ecg-calibration.md)、[血压](docs/bp-calibration.md)、[血氧](docs/spo2-calibration.md)、[IHRN](docs/ihrn-adapter.md)）都是从官方应用和固件中推导出来的，而不是来自厂商文档。这些适配器自行完成滤波、佩戴检测、质量检查和血氧估算，因此一个错误的假设就可能改变结果。如果发现异常，请[提交 issue](https://github.com/LibreStatic/LibreWrist/issues)。
+> **本项目通过逆向工程实现，所以某些细节可能是推断错的。** 补丁、[健康追踪协议](docs/health-tracking-protocol.zh-CN.md)，以及各传感器适配器的格式与校准（[ECG](docs/ecg-calibration.zh-CN.md)、[血压](docs/bp-calibration.zh-CN.md)、[血氧](docs/spo2-calibration.zh-CN.md)、[IHRN](docs/ihrn-adapter.zh-CN.md)）都是从官方应用和固件中推导出来的，而不是来自厂商文档。这些适配器自行完成滤波、佩戴检测、质量检查和血氧估算，因此一个错误的假设就可能改变结果。如果发现异常，请[提交 issue](https://github.com/LibreStatic/LibreWrist/issues)。
 
 > [!NOTE]
 > **LibreWrist 不是 Dante 的 SHM MOD。** SHM MOD 保留三星自己的传感器和适配器原样不动；LibreWrist 则把它们替换成自己的实现，因此算法和结果都不同。LibreWrist 在 **One UI 8 Watch（Wear OS 6，Android 16 / API 36）** 上验证通过；更早的版本未经测试。
@@ -395,10 +395,10 @@
 
 1. 手表通过原版 Galaxy Wearable 流程与手机配对，这会在两者之间建立 GMS Data Layer。
 2. 两个打过补丁的 SHM 应用共用一个包名（`com.samsung.android.shealthmonitors`）和一份签名证书。GMS 需要两者齐备才能在两个应用之间传递消息。
-3. 在手表上，我们的 ECG、血压和血氧适配器替代了特权传感器。它们通过一个净室实现的客户端（[协议](docs/health-tracking-protocol.md)）与健康追踪服务通信，而该服务只在 Health Platform 开发者模式开启时才会接受它们。
+3. 在手表上，我们的 ECG、血压和血氧适配器替代了特权传感器。它们通过一个净室实现的客户端（[协议](docs/health-tracking-protocol.zh-CN.md)）与健康追踪服务通信，而该服务只在 Health Platform 开发者模式开启时才会接受它们。
 4. 桥接通过 RFCOMM 直接与手表通信，手机 ⇄ 手表。
 
-一切都在两台设备上运行。详细内容见 [docs/architecture.md](docs/architecture.md)。
+一切都在两台设备上运行。详细内容见 [docs/architecture.md](docs/architecture.zh-CN.md)。
 
 [↑ 返回目录](#目录)
 
@@ -406,14 +406,14 @@
 
 | 路径 | 说明 |
 |---|---|
-| `patcher-app/` | LibreWrist Android 应用，一个 Gradle 工程，含三个模块：`:engine`（纯 JVM 补丁引擎）、`:adb`（ADB 客户端）和 `:app`（Compose 界面）。第三方许可证见 [patcher-app/THIRD_PARTY.md](patcher-app/THIRD_PARTY.md)。 |
-| `catalogue/` | 已签名的补丁目录。`catalogue.json` 以数据形式描述输入、配置档和模式；`catalogue.json.sig` 和 `catalogue.pub` 是它的签名和公钥。详见 [docs/patches.md](docs/patches.md)。 |
+| `patcher-app/` | LibreWrist Android 应用，一个 Gradle 工程，含三个模块：`:engine`（纯 JVM 补丁引擎）、`:adb`（ADB 客户端）和 `:app`（Compose 界面）。第三方许可证见 [patcher-app/THIRD_PARTY.md](patcher-app/THIRD_PARTY.zh-CN.md)。 |
+| `catalogue/` | 已签名的补丁目录。`catalogue.json` 以数据形式描述输入、配置档和模式；`catalogue.json.sig` 和 `catalogue.pub` 是它的签名和公钥。详见 [docs/patches.md](docs/patches.zh-CN.md)。 |
 | `superpatcher/`、`scripts/superpatcher.py` | Python 补丁引擎。它解释的目录与应用解释的是同一份。 |
 | `watch-mod/` | 注入手表版 SHM 的我们自己的代码：ECG、血压和血氧适配器、健康追踪客户端以及厂商覆盖。 |
 | `shm-bridge/` | 我们自己的桥接应用（手机 ⇄ 手表，走直接 RFCOMM）以及手表闹钟应用的分支版。 |
 | `scripts/` | PC 端构建（`build_all.sh`、`build_shm_*.sh`、`build_shealth.sh`、`fetch_deps.sh`）、目录工具（`catalogue.py`），以及 `scripts/lib/` 中的共享辅助脚本。 |
-| `apks/` | PC 构建时官方输入 APK 的存放位置。它们不进版本控制；见 [apks/README.md](apks/README.md) 和 `apks/inputs.json`。 |
-| `docs/` | [架构](docs/architecture.md)、[安装手册](docs/installation.md)、[补丁](docs/patches.md)、[健康追踪客户端](docs/health-sdk.md)与[协议](docs/health-tracking-protocol.md)、[血氧适配器](docs/spo2-adapter.md)、传感器数据手册（[ECG](docs/ecg-calibration.md)、[血压校准](docs/bp-calibration.md)、[血氧](docs/spo2-calibration.md)），以及关于三星健康的研究笔记（[手机侧调研](docs/samsung-health-survey.md)、[手表侧调研](docs/shealth-watch-survey.md)）。 |
+| `apks/` | PC 构建时官方输入 APK 的存放位置。它们不进版本控制；见 [apks/README.md](apks/README.zh-CN.md) 和 `apks/inputs.json`。 |
+| `docs/` | [架构](docs/architecture.zh-CN.md)、[安装手册](docs/installation.zh-CN.md)、[补丁](docs/patches.zh-CN.md)、[健康追踪客户端](docs/health-sdk.zh-CN.md)与[协议](docs/health-tracking-protocol.zh-CN.md)、[血氧适配器](docs/spo2-adapter.zh-CN.md)、传感器数据手册（[ECG](docs/ecg-calibration.zh-CN.md)、[血压校准](docs/bp-calibration.zh-CN.md)、[血氧](docs/spo2-calibration.zh-CN.md)），以及关于三星健康的研究笔记（[手机侧调研](docs/samsung-health-survey.zh-CN.md)、[手表侧调研](docs/shealth-watch-survey.zh-CN.md)）。 |
 
 [↑ 返回目录](#目录)
 
@@ -427,7 +427,7 @@ scripts/fetch_deps.sh                 # 把 apktool 下载到 third_party/
 PKG_PREFIX=com.example scripts/build_all.sh
 ```
 
-所有配置都在 [`config.env`](config.env) 中，并可通过环境变量覆盖：包前缀、SDK、密钥库和目录。我们的源码使用包占位符 `shminterop`，构建时会把它改写为选定的 `PKG_PREFIX`。用 ADB 手动安装、配对以及已知的坑，见 [docs/installation.md](docs/installation.md)。
+所有配置都在 [`config.env`](config.env) 中，并可通过环境变量覆盖：包前缀、SDK、密钥库和目录。我们的源码使用包占位符 `shminterop`，构建时会把它改写为选定的 `PKG_PREFIX`。用 ADB 手动安装、配对以及已知的坑，见 [docs/installation.md](docs/installation.zh-CN.md)。
 
 ### 构建补丁器应用
 
@@ -472,6 +472,6 @@ JAVA_HOME=/path/to/jdk17 patcher-app/gradlew :engine:test :app:testDebugUnitTest
 我们自己的代码以 [MIT 许可证](LICENSE) 发布。MIT 许可证不覆盖：
 
 - 三星的应用以及由它们构建出的 APK，它们仍受其权利人条款约束；
-- 补丁器应用中附带的第三方库，它们保留各自的许可证（见 [patcher-app/THIRD_PARTY.md](patcher-app/THIRD_PARTY.md)）。
+- 补丁器应用中附带的第三方库，它们保留各自的许可证（见 [patcher-app/THIRD_PARTY.md](patcher-app/THIRD_PARTY.zh-CN.md)）。
 
 这是一个独立项目，与三星或 Google 均无隶属关系。
